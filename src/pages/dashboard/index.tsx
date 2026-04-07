@@ -73,7 +73,11 @@ export default function DashboardPage() {
               <TableBody>
                 {posts.map((post) => (
                   <TableRow key={post.id}>
-                    <TableCell className="max-w-[240px] truncate">{post.title}</TableCell>
+                      <TableCell className="max-w-[240px] truncate">
+                        <Link to="/posts/$slug" params={{ slug: String(post.slug) }} className="font-medium hover:underline">
+                          {post.title}
+                        </Link>
+                      </TableCell>
                     <TableCell>{post.is_published ? "Published" : "Draft"}</TableCell>
                     <TableCell>{post.comments_count || 0}</TableCell>
                     <TableCell>{post.views_count || 0}</TableCell>

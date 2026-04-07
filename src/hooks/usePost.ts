@@ -20,3 +20,12 @@ export function usePost(slug: string) {
     enabled: Boolean(slug),
   });
 }
+
+export function usePostFromId(id: string) {
+  return useQueryFetch<Post>({
+    endpoint: `posts/post/${id}`,
+    queryKey: ["post", id],
+    map: normalizePost,
+    enabled: Boolean(id),
+  });
+}

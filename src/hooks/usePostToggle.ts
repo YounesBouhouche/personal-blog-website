@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/api";
 
@@ -30,14 +30,6 @@ export function usePostToggle({
 }: UsePostToggleParams) {
   const [isActive, setIsActive] = useState(Boolean(initialActive));
   const [likesCount, setLikesCount] = useState<number | undefined>(initialLikesCount);
-
-  useEffect(() => {
-    setIsActive(Boolean(initialActive));
-  }, [initialActive, postId, toggle]);
-
-  useEffect(() => {
-    setLikesCount(initialLikesCount);
-  }, [initialLikesCount, postId, toggle]);
 
   const mutation = useMutation({
     mutationFn: async () => {
